@@ -1,0 +1,16 @@
+<header class="topo">
+  <a href="/" class="logo">Lumix<span>+</span></a>
+  <nav>
+    <a href="/titulos">Catálogo</a>
+    {{#if usuario}}
+      <a href="/lista">Minha lista</a>
+      <span class="usuario-logado">Olá, {{usuario.nome}}</span>
+      <form class="em-linha" method="POST" action="/sair">
+        <button class="botao botao-pequeno botao-secundario" type="submit">Sair</button>
+      </form>
+    {{else}}
+      <a href="/login">Entrar</a>
+      <a href="/cadastro">Criar conta</a>
+    {{/if}}
+  </nav>
+</header>

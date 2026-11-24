@@ -1,0 +1,207 @@
+﻿<style>
+  .catalogo {
+    width: min(100%, 1360px);
+    margin: 0 auto;
+    --borda-catalogo: #ffffff20;
+  }
+  .catalogo-destaque {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(1.5rem, 6vw, 6rem);
+    overflow: hidden;
+    padding: clamp(1.5rem, 5vw, 4.5rem);
+    border: 1px solid var(--borda-catalogo);
+    border-radius: 24px;
+    background: radial-gradient(ellipse at 85% 38%, #6527a3 0%, transparent 52%),
+                linear-gradient(135deg, #171122, #211530 65%, #130e1c);
+  }
+  .catalogo-destaque-texto { min-width: 0; }
+  .catalogo-kicker {
+    margin-bottom: .9rem;
+    color: #e6c6ff;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+  }
+  .catalogo-destaque h2 {
+    margin-bottom: 1rem;
+    font-size: clamp(2.4rem, 7vw, 6rem);
+    line-height: .98;
+    letter-spacing: -.055em;
+    overflow-wrap: anywhere;
+  }
+  .catalogo-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem .9rem;
+    color: #ddd4e7;
+    font-size: .9rem;
+  }
+  .catalogo-nota { color: #ffd38b; font-weight: 700; }
+  .catalogo-sinopse {
+    max-width: 49ch;
+    margin: 1rem 0 1.5rem;
+    color: #e6ddeb;
+    line-height: 1.65;
+  }
+  .catalogo-acoes { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .catalogo-acoes a {
+    padding: .75rem 1rem;
+    border: 1px solid var(--borda-catalogo);
+    border-radius: 10px;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .catalogo-primario { background: #7926c6; }
+  .catalogo-secundario { background: #ffffff0d; }
+  .catalogo-acoes a:hover { filter: brightness(1.2); }
+  .catalogo-poster { flex: 0 0 clamp(150px, 24vw, 278px); }
+  .catalogo-poster img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border: 1px solid #ffffff35;
+    border-radius: 14px;
+    box-shadow: 0 24px 60px #090210a0;
+  }
+  .catalogo-secao { margin-top: clamp(2rem, 4vw, 3.5rem); }
+  .catalogo-cabecalho {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .5rem;
+    margin-bottom: 1rem;
+  }
+  .catalogo-cabecalho h2, .catalogo-cabecalho h1 {
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+  }
+  .catalogo-cabecalho span { color: #bab1c5; font-size: .9rem; }
+  .catalogo-grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+    gap: 1rem;
+  }
+  .catalogo-card {
+    display: grid;
+    grid-template-columns: minmax(88px, 34%) minmax(0, 1fr);
+    border: 1px solid var(--borda-catalogo);
+    border-radius: 16px;
+    background: #1b1722;
+  }
+  .catalogo-card:hover, .catalogo-card:focus-within { border-color: #b76ef0; }
+  .catalogo-capa {
+    display: grid;
+    place-items: center;
+    min-height: 170px;
+    position: relative;
+    color: #e8d8f5;
+    text-align: center;
+    background: #2b1b3d;
+    border-radius: 15px 0 0 15px;
+    overflow: hidden;
+  }
+  .catalogo-capa img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .catalogo-card-info {
+    display: flex;
+    flex-direction: column;
+    gap: .55rem;
+    padding: 1rem;
+  }
+  .catalogo-card-info h3 { font-size: 1.1rem; line-height: 1.25; overflow-wrap: anywhere; }
+  .catalogo-generos { display: flex; flex-wrap: wrap; gap: .35rem; list-style: none; }
+  .catalogo-generos li {
+    padding: .25rem .5rem;
+    border-radius: 6px;
+    background: #322342;
+    color: #ead6fa;
+    font-size: .75rem;
+  }
+  .catalogo-link {
+    align-self: start;
+    margin-top: auto;
+    color: #e4bbff;
+    font-size: .9rem;
+    font-weight: 700;
+    text-underline-offset: .2em;
+  }
+  .catalogo a:focus-visible { outline: 2px solid #edcaff; outline-offset: 3px; }
+
+  @media (max-width: 620px) {
+    .conteudo:has(> .catalogo) { padding: 16px; }
+    body:has(.catalogo) .topo { flex-wrap: wrap; gap: .7rem; padding: 14px 16px; }
+    body:has(.catalogo) .topo nav { flex-wrap: wrap; gap: .6rem 1rem; }
+    .catalogo-destaque { align-items: start; flex-direction: column-reverse; }
+    .catalogo-poster { flex: none; width: min(38%, 155px); }
+  }
+</style>
+
+<div class="catalogo">
+  {{#with titulos.[0]}}
+    <section class="catalogo-destaque" aria-labelledby="destaque-titulo">
+      <div class="catalogo-destaque-texto">
+        <h1 class="catalogo-kicker">Em destaque no Lumix+</h1>
+        <h2 id="destaque-titulo">{{nome}}</h2>
+        <p class="catalogo-meta">
+          <span>{{ano_lancamento}}</span>
+          {{#if nota}}<span class="catalogo-nota" aria-label="Nota {{nota}} de 10">★ {{nota}}</span>{{/if}}
+          {{#each generos}}<span>{{nome}}</span>{{/each}}
+        </p>
+        <p class="catalogo-sinopse">{{sinopse}}</p>
+        <div class="catalogo-acoes">
+          <a class="catalogo-primario" href="/titulos/{{id}}">Ver detalhes <span aria-hidden="true">↗</span></a>
+          {{#if trailer_url}}<a class="catalogo-secundario" href="/titulos/{{id}}/trailer">Ver trailer</a>{{/if}}
+        </div>
+      </div>
+      {{#if imagem}}
+        <a class="catalogo-poster" href="/titulos/{{id}}" aria-label="Ver detalhes de {{nome}}">
+          <img src="{{imagem}}" alt="">
+        </a>
+      {{/if}}
+    </section>
+  {{/with}}
+
+  <section class="catalogo-secao" aria-labelledby="catalogo-titulo">
+    <div class="catalogo-cabecalho">
+      {{#if titulos}}
+        <h2 id="catalogo-titulo">Filmes e séries</h2>
+        <span>{{titulos.length}} no catálogo</span>
+      {{else}}
+        <h1 id="catalogo-titulo">Filmes e séries</h1>
+      {{/if}}
+    </div>
+    <div class="catalogo-grade">
+      {{#each titulos}}
+        <article class="catalogo-card">
+          <a class="catalogo-capa" href="/titulos/{{id}}" aria-label="Ver detalhes de {{nome}}">
+            {{#if imagem}}<img src="{{imagem}}" alt="" loading="lazy">{{else}}<span>{{nome}}</span>{{/if}}
+          </a>
+          <div class="catalogo-card-info">
+            <p class="catalogo-meta">
+              <span>{{ano_lancamento}}</span>
+              {{#if nota}}<span class="catalogo-nota" aria-label="Nota {{nota}} de 10">★ {{nota}}</span>{{/if}}
+            </p>
+            <h3>{{nome}}</h3>
+            {{#if generos}}
+              <ul class="catalogo-generos" aria-label="Gêneros">
+                {{#each generos}}<li>{{nome}}</li>{{/each}}
+              </ul>
+            {{/if}}
+            <a class="catalogo-link" href="/titulos/{{id}}">Ver detalhes <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+      {{else}}
+        <p class="vazio">Nenhum título cadastrado.</p>
+      {{/each}}
+    </div>
+  </section>
+</div>

@@ -1,0 +1,15 @@
+<div class="caixa-central">
+  <h1>Entrar no Lumix+</h1>
+  <form class="formulario" method="POST" action="/login">
+    <input type="hidden" name="retorno" value="{{retorno}}">
+    {{#if erro}}<p class="erro">{{erro}}</p>{{/if}}
+    <label>E-mail
+      <input type="email" name="email" value="{{email}}" required autofocus>
+    </label>
+    <label>Senha
+      <input type="password" name="senha" required>
+    </label>
+    <button class="botao" type="submit">Entrar</button>
+  </form>
+  <p>Ainda não tem conta? <a href="/cadastro">Criar conta</a></p>
+</div>

@@ -1,0 +1,28 @@
+<h1 class="titulo-pagina">Minha lista</h1>
+
+<div class="grade">
+  {{#each itens}}
+    <article class="card {{#if this.assistido}}assistido{{/if}}">
+      <a class="card-link" href="/titulos/{{this.titulo.id}}">
+        {{#if this.titulo.imagem}}<img src="{{this.titulo.imagem}}" alt="Capa de {{this.titulo.nome}}">{{else}}<div class="sem-imagem">{{this.titulo.nome}}</div>{{/if}}
+      </a>
+      <div class="card-info">
+        <h2>{{this.titulo.nome}}</h2>
+        <p class="meta">{{this.titulo.tipo}} · {{this.titulo.ano_lancamento}}</p>
+        <div class="generos">
+          {{#each this.titulo.generos}}<span class="genero">{{this.nome}}</span>{{/each}}
+        </div>
+        <form class="em-linha" method="POST" action="/lista/{{this.titulo.id}}/assistido">
+          <button class="botao botao-pequeno" type="submit">
+            {{#if this.assistido}}Marcar como não assistido{{else}}Marcar como assistido{{/if}}
+          </button>
+        </form>
+        <form class="em-linha" method="POST" action="/lista/{{this.titulo.id}}/remover" onsubmit="return confirm('Remover este título da sua lista?')">
+          <button class="botao botao-pequeno botao-secundario" type="submit">Remover</button>
+        </form>
+      </div>
+    </article>
+  {{else}}
+    <p class="vazio">Sua lista está vazia. Abra um título e clique em "Adicionar à minha lista".</p>
+  {{/each}}
+</div>
